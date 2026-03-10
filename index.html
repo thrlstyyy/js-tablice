@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Tablica marek samochodów</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            padding:40px;
+    }
+        h1{
+            color:#333;
+    }
+
+        button{
+            padding:10px 15px;
+            margin:5px;
+            border:none;
+            background:#007BFF;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+    }
+        button:hover{
+            background:#0056b3;
+    }
+    #wynik{
+            margin-top:20px;
+            font-size:18px;
+            background: #f4f4f4;
+            padding:20px;
+            border-radius:10px;
+    }
+    </style>
+</head>
+    <body>
+        <h1>Tablica Marek Samochodów</h1>
+            <button onclick="pokazTablice()">Pokaż tablicę</button>
+            <button onclick="dodajAuto()">Dodaj auto (push)</button>
+            <button onclick="usunAuto()">Usuń ostatnie auto (pop)</button>
+            <button onclick="dodajNaPoczatek()">Dodaj auto na początek (unshift)</button>
+            <button onclick="usunNaPoczatek()">Usuń pierwsze auto (shift)</button>
+            <button onclick="sprawdzBMW()">Sprawdź czy jest BMW</button>
+            <button onclick="posortuj()">Sortuj</button>
+            <button onclick="pierwszaPozycja()">Pierwsza pozycja</button>
+            <button onclick="liczbaElementow()">Liczba elementów</button>
+            <button onclick="pierwszaDruga()">Pierwsza i druga</button>
+            <button onclick="pokaz()">W oddzielnych liniach</button>
+    <div id="wynik"></div>
+<script>
+    let marki = ["Toyota","BMW","Audi","Mercedes","Ford"];
+        function pokazTablice(){
+        document.getElementById("wynik").innerHTML = marki.join(", ");
+    }
+    function dodajAuto(){
+        marki.push("Honda");
+        pokazTablice();
+    }
+    function usunAuto(){
+        marki.pop();
+        pokazTablice();
+    }
+    function dodajNaPoczatek(){
+            marki.unshift("Mazda");
+            pokazTablice();
+    }
+    function usunNaPoczatek(){
+        marki.shift();
+        pokazTablice();
+    }
+    function sprawdzBMW(){
+        if(marki.includes("BMW")){
+        document.getElementById("wynik").innerHTML = "BMW znajduje się w tablicy";
+    }
+        else{
+        document.getElementById("wynik").innerHTML = "BMW nie ma w tablicy";
+    }
+    }
+    function posortuj(){
+        marki.sort();
+        pokazTablice();
+    }
+    function pierwszaPozycja(){
+        document.getElementById("wynik").innerHTML = marki[0];
+    }
+    function liczbaElementow(){
+        document.getElementById("wynik").innerHTML = marki.length;
+    }
+    function pierwszaDruga(){
+        document.getElementById("wynik").innerHTML = marki[0] + " " + marki[1];
+    }
+    let wynik = "";
+    for(let i=0; i<marki.length; i++){
+        wynik += (i + 1) + ". " + marki[i] + "<br>";
+    }
+    function pokaz(){
+        document.getElementById("wynik").innerHTML = wynik;
+    }
+        </script>
+    </body>
+</html>
